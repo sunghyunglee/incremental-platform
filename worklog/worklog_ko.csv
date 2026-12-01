@@ -1,0 +1,14 @@
+﻿날짜,순번,파트,작업 종류,작업 내용,바뀐 파일,브랜치,커밋,PR/이슈,비고
+2026-11-27,1,repo,chore,"원본 저장소에서 코드만 추출해 새 프로젝트 폴더 생성, 문서 삭제, uv sync로 가상환경 재생성, migrate·서버 실행 확인",-,-,-,-,로컬 준비 작업 (GitHub에는 올리지 않음)
+2026-11-27,2,repo,chore,.gitignore 추가,.gitignore,main,44661da,-,저장소 뼈대: main에 직접 커밋
+2026-11-27,3,backend,chore,uv로 Django·DRF·requests 의존성 추가,backend/pyproject.toml; backend/uv.lock,main,b56e110,-,저장소 뼈대: main에 직접 커밋
+2026-11-27,4,repo,chore,PR 템플릿 추가,.github/pull_request_template.md,main,58d4dd9,-,저장소 뼈대: main에 직접 커밋
+2026-11-27,5,backend,chore,"startproject config, startapp analysis, settings 설정",backend/manage.py; backend/config/*; backend/analysis/*,chore/backend-setup,02dd571,PR #1,
+2026-11-27,6,backend,fix,AI 서비스 URL 기본값 수정,backend/config/settings.py,chore/backend-setup,e379720,PR #1,
+2026-11-27,7,repo,chore,PR #1 머지 후 원격 브랜치 삭제,-,main,51bb951,PR #1,Squash가 아닌 일반 Merge commit으로 머지됨 (이슈 없음)
+2026-11-27,8,backend,feat,"Analysis 모델에 Result 선택지(TextChoices: SAFE=위험 미감지, DANGER=위험 감지) 추가하고 result 필드에 choices 적용, 마이그레이션 새로 생성",backend/analysis/models.py; backend/analysis/migrations/0001_initial.py,feat/backend-model,73492ef,PR #2,"Squash and merge (이슈 없음). 기존 0001_initial.py 삭제 후 makemigrations로 재생성, migrate 정상"
+2026-11-27,9,docs,chore,오늘 코드 리뷰 노트와 리뷰 노트 작성 지침 작성,reviews/코드리뷰노트_20261127.md·pdf; reviews/코드리뷰노트_지침.md·pdf,-,-,-,저장소 밖 프로젝트 문서 (git에 올리지 않음)
+2026-12-01,10,repo,fix,PR 템플릿 깨진 제목 수정: 화면 복사로 섞인 안내문 14줄 제거하고 통째로 다시 씀 (20줄 → 8줄: ## 이슈 / Closes # / ## 바꾼 것 / ## 확인 방법),.github/pull_request_template.md,main,315674e,-,저장소 뼈대: main에 직접 커밋
+2026-12-01,11,repo,chore,PR #1·#2 본문 새로 작성: 깨진 안내문 제거하고 ## 이슈 / 바꾼 것 / 확인 방법 형식으로 교체,-,-,-,PR #1; PR #2,코드·커밋 변경 없음. GitHub REST API(PATCH)로 수정
+2026-12-01,12,backend,feat,"화면 GET view와 분석 API 정리: urls에 path name 추가, get_token으로 csrftoken 쿠키 보장, AI 연결 실패·AI 500을 502로 응답(422는 유지), AI 결과를 Analysis.Result 값으로 검증, 공백·파일 끝 줄바꿈 정리",backend/analysis/urls.py; backend/analysis/views.py; backend/analysis/serializers.py; backend/config/urls.py,feat/backend-views,(머지 후 기록),"이슈 #3, PR (머지 후 기록)","리뷰 1·2·6·7·8·14 반영. 확인: manage.py check 이상 없음, reverse로 / 와 /api/v1/analyses/ 확인, 빈 POST 400, csrftoken 쿠키 발급"
+2026-12-01,13,repo,chore,작업일지 CSV 추가 (한국어·영어),worklog/worklog_ko.csv; worklog/worklog_en.csv,feat/backend-views,(머지 후 기록),"이슈 #3, PR (머지 후 기록)",별도 이슈 없이 이 PR 마지막 커밋으로 추가 (PR #2 때는 빠짐). 새 위치 worklog/
